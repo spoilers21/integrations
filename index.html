@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AvNerds — Seamless Integrations</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Hina+Mincho&family=Inter:wght@400;600;700&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            background: #fff
+        }
+
+        .frame-120 {
+            position: relative;
+            width: 1924px;
+            height: 944px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .ellipse-1 {
+            position: absolute;
+            width: 2970.59px;
+            height: 917.08px;
+            left: -425px;
+            top: -836px;
+            background: #1FCDD9;
+            opacity: 0.47;
+            transform: rotate(12.63deg);
+            border-radius: 50%;
+            filter: blur(0.2px);
+        }
+
+        .navbar {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 28px;
+            width: 1269px;
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            height: 46.5px
+        }
+
+        .logo-mark {
+            width: 71.5px;
+            height: 46.5px;
+            background: #000;
+            border-radius: 2px;
+            display: inline-block
+        }
+
+        .logo-text {
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            font-weight: 400;
+            font-size: 48px;
+            line-height: 58px;
+            letter-spacing: 0.05em;
+            color: #000
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            height: 13px
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            letter-spacing: -0.01em;
+            color: #000
+        }
+
+        .home {
+            font-family: Graphik, Montserrat, Inter, Arial, sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 24px
+        }
+
+        .about,
+        .services,
+        .contact {
+            font-family: Montserrat, Inter, Arial, sans-serif;
+            font-weight: 400;
+            font-size: 18px;
+            line-height: 22px
+        }
+
+        .services-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .chev {
+            font-size: 12px;
+            line-height: 12px
+        }
+
+        .hero-title {
+            position: absolute;
+            left: 120px;
+            top: 168px;
+            width: 881px;
+            height: 329px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            text-align: left;
+            font-family: 'Instrument Serif', 'Hina Mincho', Georgia, serif;
+            font-weight: 400;
+            font-size: 96px;
+            line-height: 87px;
+            color: #15879E
+        }
+
+        .hero-desc {
+            position: absolute;
+            left: 120px;
+            top: 488px;
+            width: 794px;
+            height: 215px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            font-family: 'Hina Mincho', 'Instrument Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: 36px;
+            line-height: 72px;
+            color: #000
+        }
+
+        .cta {
+            position: absolute;
+            left: 120px;
+            top: 742px;
+            width: 461px;
+            height: 69px;
+            background: #1FCDD9;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: 'JejuHallasan', 'Montserrat', Inter, Arial, sans-serif;
+            font-weight: 400;
+            font-size: 32px;
+            line-height: 28px;
+            color: #fff
+        }
+
+        /* Move image further to the right (beyond canvas edge if needed) */
+        .hero-art {
+            position: absolute;
+            width: 962px;
+            height: 849px;
+            right: -40px;
+            /* was 80px; negative pushes it further to the right */
+            top: 178px;
+            object-fit: contain
+        }
+
+        .rect-2 {
+            position: relative;
+            width: 1924px;
+            height: 179px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #FFFFFF 13.39%, #00D4E2 115.62%);
+            opacity: .73
+        }
+
+        :root {
+            --stage-w: 1924;
+            --stage-h: 944;
+        }
+
+        .stage-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stage {
+            width: calc(var(--stage-w)*1px);
+            height: calc(var(--stage-h)*1px);
+            margin: 0 auto;
+            transform-origin: top center;
+        }
+
+        @media (min-width: 1024px) {
+            .stage-wrap {
+                --scale-desktop: min(100vw / calc(var(--stage-w)*1px), 100vh / calc(var(--stage-h)*1px), 1);
+                height: calc(var(--stage-h) * 1px * var(--scale-desktop));
+            }
+
+            .stage {
+                transform: scale(var(--scale-desktop));
+            }
+
+            .rect-2 {
+                width: min(100vw, calc(var(--stage-w)*1px));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stage-wrap">
+        <div class="stage">
+            <div class="frame-120">
+                <div class="ellipse-1"></div>
+
+                <header class="navbar">
+                    <div class="logo">
+                        <span class="logo-mark" aria-hidden="true"></span>
+                        <span class="logo-text">avNerds</span>
+                    </div>
+                    <nav class="nav-links">
+                        <a class="home" href="#">Home</a>
+                        <a class="about" href="#">About Us</a>
+                        <div class="services-wrap">
+                            <a class="services" href="#">Services</a>
+                            <span class="chev">▾</span>
+                        </div>
+                        <a class="contact" href="#">Contact</a>
+                    </nav>
+                </header>
+
+                <main class="hero">
+                    <h1 class="hero-title">Transform Your Business<br />with Seamless Integrations</h1>
+                    <p class="hero-desc">
+                        Stop juggling disconnected tools. Empower your business with an ecosystem that communicates
+                        seamlessly, improves visibility, and accelerates performance.
+                    </p>
+                    <a class="cta" href="#contact">Let’s integrate your world</a>
+                    <img class="hero-art" src="image1.png" alt="Floating cards and robotic hand" />
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <div class="rect-2"></div>
+</body>
+
+</html>
